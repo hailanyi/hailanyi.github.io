@@ -327,7 +327,7 @@
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         }
 
-        .hidden {
+        .hidden, .publication-item.hidden, .more-btn[hidden] {
             display: none;
         }
 
@@ -411,10 +411,175 @@
                 height: 180px;
             }
         }
+        /* Fixed right-hand controls: aligned with the top of the main content. */
+        :root {
+            --page-pad: 20px;
+            --rail-width: 164px;
+            --rail-gap: 24px;
+            --layout-width: 1188px;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { padding: var(--page-pad); }
+        .container {
+            max-width: var(--layout-width);
+            padding-right: calc(var(--rail-width) + var(--rail-gap));
+            grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+        }
+        .content, .section, .publication-content { min-width: 0; }
+        .section, #publications-title { scroll-margin-top: var(--page-pad); }
+        .publication-item { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+        .publication-content { overflow-wrap: anywhere; }
+        footer {
+            max-width: var(--layout-width);
+            margin-left: auto;
+            margin-right: auto;
+            padding-right: calc(var(--rail-width) + var(--rail-gap));
+        }
+
+        .right-rail {
+            position: fixed;
+            top: var(--page-pad);
+            right: max(var(--page-pad), calc((100% - var(--layout-width)) / 2));
+            bottom: var(--page-pad);
+            width: var(--rail-width);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            z-index: 100;
+            pointer-events: none;
+        }
+        .right-rail > * { pointer-events: auto; }
+        .language-nav, .quick-nav, .back-to-top {
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(51, 90, 130, 0.14);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+        }
+        .language-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 5px;
+            flex-shrink: 0;
+        }
+        .language-switch {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 10px;
+            border-radius: 8px;
+            color: #587184;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s;
+        }
+        .language-divider { color: #9aaebc; font-size: 13px; }
+        .language-switch[aria-current="page"] {
+            color: white;
+            background: #277bad;
+        }
+        .language-switch:not([aria-current="page"]):hover,
+        .language-switch:not([aria-current="page"]):focus-visible {
+            color: #155b89;
+            background: #e1f2ff;
+        }
+        .quick-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 9px;
+            min-height: 0;
+            overflow-y: auto;
+        }
+        .quick-nav a, .back-to-top {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #365b73;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            line-height: 1.35;
+            transition: color 0.2s, background 0.2s;
+        }
+        .quick-nav a { padding: 11px 8px; border-radius: 8px; }
+        .quick-nav a i, .back-to-top i { width: 15px; text-align: center; flex-shrink: 0; }
+        .quick-nav a:hover, .quick-nav a:focus-visible, .quick-nav a[aria-current="location"] {
+            color: #155b89;
+            background: #dcefff;
+        }
+        .quick-nav a[aria-current="location"] { box-shadow: inset 3px 0 #277bad; }
+        .back-to-top {
+            margin-top: auto;
+            padding: 12px 8px;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .back-to-top:hover, .back-to-top:focus-visible { background: #277bad; color: white; }
+        .right-rail a:focus-visible { outline: 2px solid #155b89; outline-offset: 2px; }
+
+        @media (max-width: 1100px) {
+            .container { grid-template-columns: minmax(0, 1fr); }
+            .profile-card { height: auto; min-height: 420px; }
+        }
+        @media (max-width: 768px) {
+            :root { --page-pad: 12px; --rail-width: 92px; --rail-gap: 10px; }
+            .container, .content { gap: 18px; }
+            .profile-card { padding: 16px 12px; margin-bottom: 0; min-height: 0; }
+            .profile-img { width: min(140px, 100%); height: auto; aspect-ratio: 1; }
+            .social-links { gap: 8px; flex-wrap: wrap; }
+            .section { padding: 16px 12px; }
+            .publication-item { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 10px; }
+            .publication-img { height: auto; max-height: 180px; object-fit: contain; }
+            .more-btn { padding: 10px 12px; }
+            .right-rail { gap: 9px; }
+            .language-nav { padding: 3px; gap: 1px; }
+            .language-switch { padding: 6px 3px; font-size: 11px; }
+            .language-divider { font-size: 11px; }
+            .quick-nav { padding: 4px; gap: 3px; }
+            .quick-nav a, .back-to-top { font-size: 11px; gap: 4px; }
+            .quick-nav a { padding: 9px 2px; justify-content: center; }
+            .quick-nav a i { display: none; }
+            .back-to-top { padding: 10px 3px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+
+        .publication-title-original {
+            display: block;
+            font-size: 12px;
+            line-height: 1.4;
+            font-weight: normal;
+            color: #555;
+            margin-top: 5px;
+        }
+
     </style>
 </head>
-<body>
+<body id="page-top">
     <div id="particles-js"></div>
+
+    <!-- Fixed right-hand language switch, section navigation and back-to-top shortcut. -->
+    <aside class="right-rail">
+        <nav class="language-nav" aria-label="Language selection">
+            <a class="language-switch" href="index_zh.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+            <span class="language-divider" aria-hidden="true">/</span>
+            <a class="language-switch" href="index.html" hreflang="en" lang="en" aria-current="page">English</a>
+        </nav>
+        <nav class="quick-nav" aria-label="Section navigation">
+            <a href="#news"><i class="fas fa-newspaper" aria-hidden="true"></i><span>News</span></a>
+            <a href="#awards"><i class="fas fa-trophy" aria-hidden="true"></i><span>Awards</span></a>
+            <a href="#projects"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Projects</span></a>
+            <a href="#publications"><i class="fas fa-file-alt" aria-hidden="true"></i><span>Publications</span></a>
+            <a href="#activities"><i class="fas fa-tasks" aria-hidden="true"></i><span>Activities</span></a>
+        </nav>
+        <a class="back-to-top" href="#page-top"><i class="fas fa-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
+    </aside>
 
     <div class="container">
         <!-- Left Profile Card -->
@@ -424,7 +589,7 @@
 
 
              <div class="social-log">
-            <p > <i class="fas fa-user"></i> Assistant Researcher </p>
+            <p > <i class="fas fa-user"></i> Assistant Research Scientist </p>
             <p > <i class="fas fa-building"></i> Pengcheng Laboratory </p>
             <p > <i class="fas fa-map-marker-alt"> </i> Shenzhen, China </p>
             <p > <i class="fas fa-graduation-cap"> </i> Xiamen University </p>
@@ -432,9 +597,8 @@
             </div>
 
             <div class="profile-info">
-                <p> I am currently an assistant researcher at PCL, Shenzhen, China. I received my PhD from Xiamen University in December 2024.
-	My research interests focus on computer vision and machine learning, particularly in exploring machine learning for autonomous systems. This includes 3D scene understanding,
-	object detection, and other topics. </p>
+                <p> I am currently an Assistant Research Scientist at PCL, Shenzhen, China. I received my PhD from Xiamen University in December 2024.
+   My research primarily focuses on computer vision and spatial intelligence, with particular interests in 3D visual perception, efficient models, and world models. </p>
 
             </div>
 
@@ -447,8 +611,8 @@
 
             <div class="social-log">
 
-<a href='https://clustrmaps.com/site/1c0b2'  title='Visit tracker'><img src='//clustrmaps.com/map_v2.png?cl=ffffff&w=220&t=n&d=ilqA5GNJCkpARTKQ5PEMa4KL1M4wI92q3Q9UEoKSc-Q&co=98d5ff'/></a>
-            <p class="social-log">© Hai Wu, 2023 - 2025</p>
+<!--<a href='https://clustrmaps.com/site/1c0b2'  title='Visit tracker'><img src='//clustrmaps.com/map_v2.png?cl=ffffff&w=220&t=n&d=ilqA5GNJCkpARTKQ5PEMa4KL1M4wI92q3Q9UEoKSc-Q&co=98d5ff'/></a>-->
+            <p class="social-log">© Hai Wu, 2023 - 2026</p>
             </div>
 
 
@@ -458,17 +622,19 @@
         <div class="content">
             <!-- News Section -->
 
-            <section class="section">
+            <section class="section" id="news">
                 <h2 class="section-title"><i class="fas fa-newspaper"></i> News</h2>
 
                 <ul class="awards-list">
-					
-				<li> <span class="news-date">[2026/02]</span> One paper accepted by <span class="highlight">IEEE TPAMI</span>. </li>
-					
-				<li> <span class="news-date">[2026/02]</span> One paper accepted by <span class="highlight">CVPR 2026</span>. </li>
-					
-				<li> <span class="news-date">[2025/11]</span> One paper accepted by <span class="highlight">AAAI 2026</span>. </li>
-					
+
+                <li> <span class="news-date">[2026/12]</span> One paper accepted by <span class="highlight">AAAI 2027</span>. </li>
+
+            <li> <span class="news-date">[2026/02]</span> One paper accepted by <span class="highlight">IEEE TPAMI</span>. </li>
+               
+            <li> <span class="news-date">[2026/02]</span> One paper accepted by <span class="highlight">CVPR 2026</span>. </li>
+               
+            <li> <span class="news-date">[2025/11]</span> One paper accepted by <span class="highlight">AAAI 2026</span>. </li>
+               
                 <li> <span class="news-date">[2025/08]</span> One paper accepted by <span class="highlight">IEEE TPAMI</span>. </li>
 
                 <li> <span class="news-date">[2025/07]</span> Two papers accepted by <span class="highlight">ICCV 2025</span>.</li>
@@ -486,99 +652,58 @@
                 </ul>
 
 
+            </section>
 
+            <!-- Awards Section -->
+            <section class="section delay-3" id="awards">
+                <h2 class="section-title"><i class="fas fa-trophy"></i> Academic Competition and Awards</h2>
 
+                <ul class="awards-list">
+                    <li>Outstanding Doctoral Dissertation Award of Fujian Province, 2026</li>
+                    <li>National scholarship, 2023</li>
+                    <li>Second prize in data processing at LiDAR Conference, 2023</li>
+                    <li>VirConv-S ranks No.1(car) on the KITTI 2D, 3D and BEV detection leaderboard, 11/2022</li>
+                    <li>VirConvTrack ranks No.1(car) on the KITTI tracking leaderboard, 11/2022</li>
+                    <li>CasTrack ranks No.1(car) on the KITTI tracking leaderboard, 09/2022</li>
+                    <li>TED ranks No.1(car) on the KITTI 3D detection leaderboard, 05/2022</li>
+                    <li>PC-TCNN ranks No.1(car) on the KITTI tracking leaderboard, 01/2021</li>
+                    <li>Excellent student scholarship, 2021</li>
+                </ul>
+            </section>
 
-
+            <!-- Project Section -->
+            <section class="section delay-3" id="projects">
+                <h2 class="section-title"><i class="fas fa-trophy"></i> Academic Projects</h2>
+                <ul class="awards-list">
+                    <li>NSFC Young Scientists Fund (C), 2027–2030, Principal Investigator (PI)</li>
+                    <li>Shenzhen Special Appointment Program, 2027–2030, Principal Investigator (PI)</li>
+                </ul>
             </section>
 
             <!-- Publications Section -->
-            <section class="section delay-1">
-                <h2 class="section-title"><i class="fas fa-file-alt"></i> Selected Publications</h2>
+            <section class="section delay-1" id="publications">
+                <h2 class="section-title"><i class="fas fa-file-alt"></i> <span id="publications-title">Selected Publications</span></h2>
 
-                <div class="publications-container">
-                    <!-- Publication 1 -->
+                <!-- Keep data-publication-date in YYYY-MM or YYYY format.
+                     Conference dates use the meeting month; journal dates use the
+                     publication month associated with the displayed year, when available.
+                     Accepted papers may use the upcoming conference year. -->
+                <div class="publications-container" id="publications-list">
+                    <div class="publication-item" data-publication-date="2027">
 
-                      <div class="publication-item ">
                         <div class="publication-content">
-                            <h3>Unsupervised 3D Object Detection by Commonsense Clue</h3>
-                            <p class="publication-authors"><b>Hai Wu</b>, Shijia Zhao, Xun Huang, Qiming Xia, Chenglu Wen, Li Jiang, Xin Li, Cheng Wang</p>
+                            <h3>AntiUAV3D: A Large-Scale Benchmark for Monocular 3D UAV Detection in the Wild</h3>
+                            <p class="publication-authors">Shuai Tang, Muye Li, Jiale Wang, Shenghui Huang, <b>Hai Wu*</b>, Qingyao Wu, Ke Chen</p>
                             <div class="publication-links">
-                                <a class="publication-venue">TPAMI 2025</a>
-                                <a href="https://ieeexplore.ieee.org/abstract/document/11124320/"><i class="fas fa-file-pdf"></i> Paper</a>
+                                <a class="publication-venue">AAAI 2027</a>
+                                <a href="https://hailanyi.github.io/"><i class="fas fa-file-pdf"></i> Paper</a>
+<!--                                <a href="#"><i class="fas fa-code"></i> Code</a>-->
                             </div>
                         </div>
-                        <img src="image/cpd2.png" alt="Publication" class="publication-img">
-                      </div>
-
-                     <div class="publication-item ">
-                        <div class="publication-content">
-                            <h3>Commonsense Prototype for Outdoor Unsupervised 3D Object Detection</h3>
-                            <p class="publication-authors"><b>Hai Wu</b>, Shijia Zhao, Xun Huang, Chenglu Wen, Xin Li, Cheng Wang</p>
-                            <div class="publication-links">
-                                <a class="publication-venue">CVPR 2024</a>
-                                <a href="https://arxiv.org/pdf/2404.16493"><i class="fas fa-file-pdf"></i> Paper</a>
-                                <a href="https://github.com/hailanyi/CPD"><i class="fas fa-code"></i> Code</a>
-                            </div>
-                        </div>
-                        <img src="image/cpd.png" alt="Publication" class="publication-img">
+                        <img src="image/AntiUAV3D.png" alt="Publication" class="publication-img">
                     </div>
 
-                     <div class="publication-item">
-                        <div class="publication-content">
-                            <h3>Virtual Sparse Convolution for Multimodal 3D Object Detection</h3>
-                            <p class="publication-authors"><b>Hai Wu</b>, Chenglu Wen, Shaoshuai Shi, Xin Li, Chenglu Wen, Cheng Wang</p>
-                            <div class="publication-links">
-                                <a class="publication-venue">CVPR 2023</a>
-                                <a href="https://openaccess.thecvf.com/content/CVPR2023/papers/Wu_Virtual_Sparse_Convolution_for_Multimodal_3D_Object_Detection_CVPR_2023_paper.pdf"><i class="fas fa-file-pdf"></i> Paper</a>
-                                <a href="https://github.com/hailanyi/VirConv"><i class="fas fa-code"></i> Code</a>
-                            </div>
-                        </div>
-                        <img src="image/virconv.png" alt="Publication" class="publication-img">
-                    </div>
-
-                    <div class="publication-item ">
-                        <div class="publication-content">
-                            <h3>Transformation-equivariant 3D object detection for autonomous driving</h3>
-                            <p class="publication-authors"><b>Hai Wu</b>, Chenglu Wen, Wei Li, Xin Li, Ruigang Yang, Cheng Wang</p>
-                            <div class="publication-links">
-                                <a class="publication-venue">AAAI 2023</a>
-                                <a href="https://ojs.aaai.org/index.php/AAAI/article/view/25380/25152"><i class="fas fa-file-pdf"></i> Paper</a>
-                                <a href="https://github.com/hailanyi/TED"><i class="fas fa-code"></i> Code</a>
-                            </div>
-                        </div>
-                        <img src="image/TED.png" alt="Publication" class="publication-img">
-                    </div>
-
-                    <div class="publication-item ">
-                        <div class="publication-content">
-                            <h3>CasA: A cascade attention network for 3-D object detection from LiDAR point clouds</h3>
-                            <p class="publication-authors"><b>Hai Wu</b>, Jinhao Deng, Chenglu Wen, Xin Li, Cheng Wang, Jonathan Li</p>
-                            <div class="publication-links">
-                                <a class="publication-venue">IEEE TGRS 2022</a>
-                                <a href="https://ieeexplore.ieee.org/abstract/document/9870747"><i class="fas fa-file-pdf"></i> Paper</a>
-                                <a href="https://github.com/hailanyi/CasA"><i class="fas fa-code"></i> Code</a>
-                            </div>
-                        </div>
-                        <img src="image/casa.png" alt="Publication" class="publication-img">
-                    </div>
-					
-                    <div class="publication-item ">
-                        <div class="publication-content">
-                            <h3>Motal: Unsupervised 3D Object Detection by Modality and Task-specific Knowledge Transfer</h3>
-                            <p class="publication-authors"><b>Hai Wu</b>, Hongwei Lin, Xusheng Guo, Xin Li, Mingming Wang, Cheng Wang, Chenglu Wen</p>
-                            <div class="publication-links">  
-                                <a class="publication-venue">ICCV 2025</a>
-                                <a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Wu_Motal_Unsupervised_3D_Object_Detection_by_Modality_and_Task-specific_Knowledge_ICCV_2025_paper.pdf"><i class="fas fa-file-pdf"></i> Paper</a>
-                                <!-- <a href="https://github.com/hailanyi/CasA"><i class="fas fa-code"></i> Code</a> -->
-                            </div>
-                        </div>
-                        <img src="image/motal.png" alt="Publication" class="publication-img">
-                    </div>
-
-                    <!-- Hidden publications -->
-
-					<div class="publication-item hidden">
+                    <div class="publication-item hidden" data-publication-date="2026-07">
 
                         <div class="publication-content">
                             <h3>DOtA++: Unsupervisely and Collaboratively Detect Objects From Multi-Agent Observations With Multi-Modal Prior Constraints</h3>
@@ -592,7 +717,7 @@
                         <img src="image/dota2.png" alt="Publication" class="publication-img">
                     </div>
 
-					<div class="publication-item hidden">
+                    <div class="publication-item" data-publication-date="2026-01">
 
                         <div class="publication-content">
                             <h3>OWL: Unsupervised 3D Object Detection by Occupancy Guided Warm-up and Large Model Priors Reasoning</h3>
@@ -606,8 +731,32 @@
                         <img src="image/owl.png" alt="Publication" class="publication-img">
                     </div>
 
-					
-                    <div class="publication-item hidden">
+                    <div class="publication-item" data-publication-date="2025-12">
+                        <div class="publication-content">
+                            <h3>Unsupervised 3D Object Detection by Commonsense Clue</h3>
+                            <p class="publication-authors"><b>Hai Wu</b>, Shijia Zhao, Xun Huang, Qiming Xia, Chenglu Wen, Li Jiang, Xin Li, Cheng Wang</p>
+                            <div class="publication-links">
+                                <a class="publication-venue">TPAMI 2025</a>
+                                <a href="https://ieeexplore.ieee.org/abstract/document/11124320/"><i class="fas fa-file-pdf"></i> Paper</a>
+                            </div>
+                        </div>
+                        <img src="image/cpd2.png" alt="Publication" class="publication-img">
+                    </div>
+
+                    <div class="publication-item" data-publication-date="2025-10">
+                        <div class="publication-content">
+                            <h3>Motal: Unsupervised 3D Object Detection by Modality and Task-specific Knowledge Transfer</h3>
+                            <p class="publication-authors"><b>Hai Wu</b>, Hongwei Lin, Xusheng Guo, Xin Li, Mingming Wang, Cheng Wang, Chenglu Wen</p>
+                            <div class="publication-links">  
+                                <a class="publication-venue">ICCV 2025</a>
+                                <a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Wu_Motal_Unsupervised_3D_Object_Detection_by_Modality_and_Task-specific_Knowledge_ICCV_2025_paper.pdf"><i class="fas fa-file-pdf"></i> Paper</a>
+                                <!-- <a href="https://github.com/hailanyi/CasA"><i class="fas fa-code"></i> Code</a> -->
+                            </div>
+                        </div>
+                        <img src="image/motal.png" alt="Publication" class="publication-img">
+                    </div>
+
+                    <div class="publication-item hidden" data-publication-date="2025-10">
 
                         <div class="publication-content">
                             <h3>Pretend Benign: A Stealthy Adversarial Attack by Exploiting Vulnerabilities in Cooperative Perception</h3>
@@ -621,8 +770,7 @@
                         <img src="image/pb.png" alt="Publication" class="publication-img">
                     </div>
 
-
-                    <div class="publication-item hidden">
+                    <div class="publication-item hidden" data-publication-date="2025-06">
 
                         <div class="publication-content">
                             <h3>SP3D: Boosting Sparsely-Supervised 3D Object Detection via Accurate Cross-Modal Semantic Prompts</h3>
@@ -637,8 +785,7 @@
                         <img src="image/SP3D.png" alt="Publication" class="publication-img">
                     </div>
 
-                    <!-- Publication 2 -->
-                    <div class="publication-item hidden">
+                    <div class="publication-item hidden" data-publication-date="2025-03">
 
                         <div class="publication-content">
                             <h3>L4dr: Lidar-4dradar fusion for weather-robust 3d object detection</h3>
@@ -653,8 +800,7 @@
                         <img src="image/L4dr.png" alt="Publication" class="publication-img">
                     </div>
 
-                    <!-- Publication 3 -->
-                    <div class="publication-item hidden">
+                    <div class="publication-item hidden" data-publication-date="2025-03">
 
                         <div class="publication-content">
                             <h3>Seg2Box: 3D Object Detection by Point-Wise Semantics Supervision</h3>
@@ -669,9 +815,7 @@
                          <img src="image/Seg2Box.png" alt="Publication" class="publication-img">
                     </div>
 
-
-
-                    <div class="publication-item hidden">
+                    <div class="publication-item hidden" data-publication-date="2024-10">
 
                         <div class="publication-content">
                             <h3>CMD: A Cross Mechanism Domain Adaptation Dataset for 3D Object Detection</h3>
@@ -685,7 +829,20 @@
                         <img src="image/CMD.jpg" alt="Publication" class="publication-img">
                     </div>
 
-                     <div class="publication-item hidden">
+                    <div class="publication-item" data-publication-date="2024-06">
+                        <div class="publication-content">
+                            <h3>Commonsense Prototype for Outdoor Unsupervised 3D Object Detection</h3>
+                            <p class="publication-authors"><b>Hai Wu</b>, Shijia Zhao, Xun Huang, Chenglu Wen, Xin Li, Cheng Wang</p>
+                            <div class="publication-links">
+                                <a class="publication-venue">CVPR 2024</a>
+                                <a href="https://arxiv.org/pdf/2404.16493"><i class="fas fa-file-pdf"></i> Paper</a>
+                                <a href="https://github.com/hailanyi/CPD"><i class="fas fa-code"></i> Code</a>
+                            </div>
+                        </div>
+                        <img src="image/cpd.png" alt="Publication" class="publication-img">
+                    </div>
+
+                    <div class="publication-item hidden" data-publication-date="2024-06">
                         <div class="publication-content">
                             <h3>HINTED: Hard Instance Enhanced Detector with Mixed-Density Feature Fusion for Sparsely-Supervised 3D Object Detection</h3>
                             <p class="publication-authors">Qiming Xia, Wei Ye, <b>Hai Wu</b>, Shijia Zhao, Leyuan Xing, Xun Huang, Jinhao Deng, Xin Li, Chenglu Wen, Cheng Wang</p>
@@ -698,9 +855,7 @@
                         <img src="image/HINTED.jpg" alt="Publication" class="publication-img">
                     </div>
 
-
-
-                    <div class="publication-item hidden">
+                    <div class="publication-item hidden" data-publication-date="2024-02">
                         <div class="publication-content">
                             <h3>Sunshine to Rainstorm: Cross-Weather Knowledge Distillation for Robust 3D Object Detection</h3>
                             <p class="publication-authors">Xun Huang*, <b>Hai Wu*</b>, Xin Li, Xiaoliang Fan, Chenglu Wen, Cheng Wang</p>
@@ -713,7 +868,7 @@
                         <img src="image/SunshinetoRainstorm.png" alt="Publication" class="publication-img">
                     </div>
 
-                    <div class="publication-item hidden">
+                    <div class="publication-item hidden" data-publication-date="2023-10">
                         <div class="publication-content">
                             <h3>CoIn: Contrastive Instance Feature Mining for Outdoor 3D Object Detection with Very Limited Annotations</h3>
                             <p class="publication-authors">Qiming Xia, Jinhao Deng, Chenglu Wen, <b>Hai Wu</b>, Shaoshuai Shi, Xin Li, Cheng Wang</p>
@@ -726,8 +881,20 @@
                         <img src="image/COIN.jpg" alt="Publication" class="publication-img">
                     </div>
 
+                    <div class="publication-item hidden" data-publication-date="2023-06">
+                        <div class="publication-content">
+                            <h3>Virtual Sparse Convolution for Multimodal 3D Object Detection</h3>
+                            <p class="publication-authors"><b>Hai Wu</b>, Chenglu Wen, Shaoshuai Shi, Xin Li, Chenglu Wen, Cheng Wang</p>
+                            <div class="publication-links">
+                                <a class="publication-venue">CVPR 2023</a>
+                                <a href="https://openaccess.thecvf.com/content/CVPR2023/papers/Wu_Virtual_Sparse_Convolution_for_Multimodal_3D_Object_Detection_CVPR_2023_paper.pdf"><i class="fas fa-file-pdf"></i> Paper</a>
+                                <a href="https://github.com/hailanyi/VirConv"><i class="fas fa-code"></i> Code</a>
+                            </div>
+                        </div>
+                        <img src="image/virconv.png" alt="Publication" class="publication-img">
+                    </div>
 
-                    <div class="publication-item hidden">
+                    <div class="publication-item hidden" data-publication-date="2023-04">
                         <div class="publication-content">
                             <h3>SemanticFlow: Semantic Segmentation of Sequential LiDAR Point Clouds From Sparse Frame Annotations</h3>
                             <p class="publication-authors">Junhao Zhao, Weijie Huang, <b>Hai Wu</b>, Chenglu Wen, Yulan Guo, Cheng Wang</p>
@@ -739,7 +906,33 @@
                         <img src="image/SemanticFlow.png" alt="Publication" class="publication-img">
                     </div>
 
-                    <div class="publication-item hidden">
+                    <div class="publication-item hidden" data-publication-date="2023-02">
+                        <div class="publication-content">
+                            <h3>Transformation-equivariant 3D object detection for autonomous driving</h3>
+                            <p class="publication-authors"><b>Hai Wu</b>, Chenglu Wen, Wei Li, Xin Li, Ruigang Yang, Cheng Wang</p>
+                            <div class="publication-links">
+                                <a class="publication-venue">AAAI 2023</a>
+                                <a href="https://ojs.aaai.org/index.php/AAAI/article/view/25380/25152"><i class="fas fa-file-pdf"></i> Paper</a>
+                                <a href="https://github.com/hailanyi/TED"><i class="fas fa-code"></i> Code</a>
+                            </div>
+                        </div>
+                        <img src="image/TED.png" alt="Publication" class="publication-img">
+                    </div>
+
+                    <div class="publication-item hidden" data-publication-date="2022-08">
+                        <div class="publication-content">
+                            <h3>CasA: A cascade attention network for 3-D object detection from LiDAR point clouds</h3>
+                            <p class="publication-authors"><b>Hai Wu</b>, Jinhao Deng, Chenglu Wen, Xin Li, Cheng Wang, Jonathan Li</p>
+                            <div class="publication-links">
+                                <a class="publication-venue">IEEE TGRS 2022</a>
+                                <a href="https://ieeexplore.ieee.org/abstract/document/9870747"><i class="fas fa-file-pdf"></i> Paper</a>
+                                <a href="https://github.com/hailanyi/CasA"><i class="fas fa-code"></i> Code</a>
+                            </div>
+                        </div>
+                        <img src="image/casa.png" alt="Publication" class="publication-img">
+                    </div>
+
+                    <div class="publication-item hidden" data-publication-date="2022-03">
                         <div class="publication-content">
                             <h3>BLNet: Bidirectional learning network for point clouds</h3>
                             <p class="publication-authors">Wenkai Han, <b>Hai Wu</b>, Chenglu Wen, Cheng Wang, Xin Li</p>
@@ -751,7 +944,7 @@
                         <img src="image/BLNet.png" alt="Publication" class="publication-img">
                     </div>
 
-                    <div class="publication-item hidden">
+                    <div class="publication-item hidden" data-publication-date="2021-08">
                         <div class="publication-content">
                             <h3>Tracklet Proposal Network for Multi-Object Tracking on Point Clouds</h3>
                             <p class="publication-authors"><b>Hai Wu</b>, Qing Li, Chenglu Wen, Xin Li, Xiaoliang Fan, Cheng Wang</p>
@@ -763,19 +956,7 @@
                         <img src="image/Tracklet.png" alt="Publication" class="publication-img">
                     </div>
 
-                    <div class="publication-item hidden">
-                        <div class="publication-content">
-                            <h3>3D multi-object tracking in point clouds based on prediction confidence-guided data association</h3>
-                            <p class="publication-authors"><b>Hai Wu</b>, Wenkai Han, Chenglu Wen, Xin Li, Cheng Wang</p>
-                            <div class="publication-links">
-                                <a class="publication-venue">IEEE TITS 2021</a>
-                                <a href="https://ieeexplore.ieee.org/abstract/document/9352500"><i class="fas fa-file-pdf"></i> Paper</a>
-                            </div>
-                        </div>
-                        <img src="image/tracking.gif" alt="Publication" class="publication-img">
-                    </div>
-
-                    <div class="publication-item hidden">
+                    <div class="publication-item hidden" data-publication-date="2021-05">
                         <div class="publication-content">
                             <h3>Indoor 3D human trajectory reconstruction using surveillance camera videos and point clouds</h3>
                             <p class="publication-authors">Yudi Dai, Chenglu Wen, <b>Hai Wu</b>, Yulan Guo, Longbiao Chen, Cheng Wang</p>
@@ -787,7 +968,19 @@
                         <img src="image/human_trajectory.png" alt="Publication" class="publication-img">
                     </div>
 
-                    <div class="publication-item hidden">
+                    <div class="publication-item hidden" data-publication-date="2021-02">
+                        <div class="publication-content">
+                            <h3>3D multi-object tracking in point clouds based on prediction confidence-guided data association</h3>
+                            <p class="publication-authors"><b>Hai Wu</b>, Wenkai Han, Chenglu Wen, Xin Li, Cheng Wang</p>
+                            <div class="publication-links">
+                                <a class="publication-venue">IEEE TITS 2021</a>
+                                <a href="https://ieeexplore.ieee.org/abstract/document/9352500"><i class="fas fa-file-pdf"></i> Paper</a>
+                            </div>
+                        </div>
+                        <img src="image/tracking.gif" alt="Publication" class="publication-img">
+                    </div>
+
+                    <div class="publication-item hidden" data-publication-date="2019">
                         <div class="publication-content">
                             <h3>Recovery of urban 3D road boundary via multi-source data</h3>
                             <p class="publication-authors">Chenglu Wen, Changbin You, <b>Hai Wu</b>, Cheng Wang, Xiaoliang Fan, Jonathan Li</p>
@@ -798,13 +991,16 @@
                         </div>
                         <img src="image/boundary.png" alt="Publication" class="publication-img">
                     </div>
+                </div>
 
-
-                <button class="more-btn" id="more-publications">Show All Publications</button>
+                <button type="button" class="more-btn" id="more-publications"
+                        aria-controls="publications-list" aria-expanded="false">Show All Publications</button>
             </section>
 
-            <!-- Activities Section -->
-            <section class="section delay-2">
+
+
+                        <!-- Activities Section -->
+            <section class="section delay-2" id="activities">
                 <h2 class="section-title"><i class="fas fa-tasks"></i> Activities</h2>
 
                 <h3>Reviewer:</h3>
@@ -825,24 +1021,6 @@
                 </ul>
             </section>
 
-            <!-- Awards Section -->
-            <section class="section delay-3">
-                <h2 class="section-title"><i class="fas fa-trophy"></i> Academic Competition and Awards</h2>
-
-                <ul class="awards-list">
-                    <li>National scholarship, 2023</li>
-                    <li>Second prize in data processing at LiDAR Conference, 2023</li>
-                    <li>VirConv-S ranks No.1(car) on the KITTI 2D, 3D and BEV detection leaderboard, 11/2022</li>
-                    <li>VirConvTrack ranks No.1(car) on the KITTI tracking leaderboard, 11/2022</li>
-                    <li>CasTrack ranks No.1(car) on the KITTI tracking leaderboard, 09/2022</li>
-                    <li>TED ranks No.1(car) on the KITTI 3D detection leaderboard, 05/2022</li>
-                    <li>PC-TCNN ranks No.1(car) on the KITTI tracking leaderboard, 01/2021</li>
-                    <li>Excellent student scholarship, 2021</li>
-                </ul>
-            </section>
-
-
-
         </div>
     </div>
 
@@ -853,9 +1031,99 @@
 
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script>
-        // Particles.js configuration
+        // Initialize publications independently of the decorative background.
         document.addEventListener('DOMContentLoaded', function() {
-            particlesJS('particles-js', {
+            // Sort all publications from newest to oldest.
+            const publicationsList = document.getElementById('publications-list');
+            const publicationsTitle = document.getElementById('publications-title');
+            const moreBtn = document.getElementById('more-publications');
+            const publications = Array.from(publicationsList.querySelectorAll('.publication-item'));
+            const SELECTED_COUNT = 5;
+
+            const publicationDate = item =>
+                item.dataset.publicationDate ||
+                (item.querySelector('.publication-venue').textContent.match(/\b\d{4}\b/) || [''])[0];
+
+            publications.sort((a, b) => publicationDate(b).localeCompare(publicationDate(a)));
+            publications.forEach(item => publicationsList.appendChild(item));
+
+            // Selected: first author Hai Wu, or any author explicitly marked Hai Wu*.
+            const isSelectedAuthor = item => {
+                const authors = item.querySelector('.publication-authors').textContent
+                    .split(',')
+                    .map(name => name.trim().replace(/\s+/g, ' '));
+
+                return /^Hai Wu\s*\*?$/i.test(authors[0]) ||
+                    authors.some(name => /^Hai Wu\s*\*$/i.test(name));
+            };
+
+            const selectedPublications = new Set(
+                publications.filter(isSelectedAuthor).slice(0, SELECTED_COUNT)
+            );
+
+            let showingAll = false;
+
+            function renderPublications() {
+                publications.forEach(item => {
+                    item.classList.toggle('hidden', !showingAll && !selectedPublications.has(item));
+                });
+
+                publicationsTitle.textContent = showingAll ? 'All Publications' : 'Selected Publications';
+                moreBtn.textContent = showingAll ? 'Show Selected Publications' : 'Show All Publications';
+                moreBtn.setAttribute('aria-expanded', String(showingAll));
+                moreBtn.hidden = publications.length <= selectedPublications.size;
+            }
+
+            moreBtn.addEventListener('click', function() {
+                showingAll = !showingAll;
+                renderPublications();
+
+                if (!showingAll) {
+                    publicationsTitle.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+                }
+            });
+
+            renderPublications();
+
+            // Add animation delays for sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                section.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            // Highlight the section currently being read in the fixed navigation.
+            const sectionLinks = Array.from(document.querySelectorAll('.quick-nav a'));
+            const navSections = sectionLinks.map(link => document.querySelector(link.hash));
+            let navFrame = 0;
+            function updateSectionNavigation() {
+                navFrame = 0;
+                const readingLine = Math.min(140, window.innerHeight * 0.25);
+                let active = -1;
+                navSections.forEach((section, index) => {
+                    if (section.getBoundingClientRect().top <= readingLine) active = index;
+                });
+                if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 80) {
+                    active = navSections.length - 1;
+                }
+                sectionLinks.forEach((link, index) => {
+                    if (index === active) link.setAttribute('aria-current', 'location');
+                    else link.removeAttribute('aria-current');
+                });
+            }
+            function scheduleNavigationUpdate() {
+                if (!navFrame) navFrame = requestAnimationFrame(updateSectionNavigation);
+            }
+            window.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
+            window.addEventListener('resize', scheduleNavigationUpdate);
+            window.addEventListener('load', scheduleNavigationUpdate);
+            if ('ResizeObserver' in window) {
+                const navObserver = new ResizeObserver(scheduleNavigationUpdate);
+                navSections.forEach(section => navObserver.observe(section));
+            }
+            scheduleNavigationUpdate();
+
+            // Decorative background: initialize only after publication controls are ready.
+            if (typeof particlesJS === 'function') particlesJS('particles-js', {
                 particles: {
                     number: { value: 120, density: { enable: true, value_area: 800 } },
                     color: { value: "#ffffff" },
@@ -887,32 +1155,6 @@
                     }
                 },
                 retina_detect: true
-            });
-
-            // Show more publications functionality
-            const moreBtn = document.getElementById('more-publications');
-            const hiddenPublications = document.querySelectorAll('.publication-item.hidden');
-            let showingAll = false;
-
-            moreBtn.addEventListener('click', function() {
-                hiddenPublications.forEach(item => {
-                    item.classList.toggle('hidden');
-                });
-
-                if (showingAll) {
-                    moreBtn.textContent = 'Show All Publications';
-                    window.scrollBy(0, -200); // Smooth scroll up a bit
-                } else {
-                    moreBtn.textContent = 'Show Selected Publications';
-                }
-
-                showingAll = !showingAll;
-            });
-
-            // Add animation delays for sections
-            const sections = document.querySelectorAll('.section');
-            sections.forEach((section, index) => {
-                section.style.animationDelay = `${index * 0.2}s`;
             });
         });
     </script>
