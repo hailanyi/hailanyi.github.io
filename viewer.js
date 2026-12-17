@@ -11,13 +11,13 @@ const presets=[
 const views=[
  ['Car view','车辆视角','车载感知 · 车辆与行人','Car → traffic & pedestrians','car',0],
  ['UAV view','无人机视角','空中俯视 · 地面车辆与行人','UAV → traffic & pedestrians','drone',0],
- ['Infrastructure View','路侧视角','屋顶光电设备 · 三架无人机','Rooftop camera → three UAVs','infra',1],
+ ['Infrastructure View','基建设施视角','屋顶光电设备 · 三架无人机','Rooftop camera → three UAVs','infra',1],
  ['UAV Cooperative','双机协同','双机协同 · 第三架无人机与汽车','Two UAVs → UAV 03 & cars','layers',2],
  ['V2X Cooperative','V2X 协同','车、无人机与路侧设备共享视角','Car + UAVs + roadside camera','network',2]
 ]
 const drones=['uav','uav2','uav3']
 const people=['ped0','ped1','ped2']
-const observers=[['ego'],['uav'],['infra'],['uav','uav2'],['ego','uav','uav2','infra']]
+const observers=[['ego_car'],['ego_uav'],['ego_infra'],['ego_uav1','ego_uav2'],['ego_car','ego_uav1','ego_uav2','ego_infra']]
 const subjects=[['A','B',...people,'C'],['A','B',...people,'ego','C'],drones,['uav3','A','B','ego'],['uav3','A','B',...people]]
 const objectNames={ego:'EGO',A:'CAR 01',B:'CAR 02',C:'CAR 03',uav:'UAV 01',uav2:'UAV 02',uav3:'UAV 03',infra:'INFRA · EO',ped0:'PED 01',ped1:'PED 02',ped2:'PED 03'}
 function getColor(id){
