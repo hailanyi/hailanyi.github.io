@@ -17,7 +17,7 @@ const views=[
 ]
 const drones=['uav','uav2','uav3']
 const people=['ped0','ped1','ped2']
-const observers=[['ego_car'],['ego_uav'],['ego_infra'],['ego_uav1','ego_uav2'],['ego_car','ego_uav1','ego_uav2','ego_infra']]
+const observers=[['ego'],['uav'],['infra'],['uav','uav2'],['ego','uav','uav2','infra']]
 const subjects=[['A','B',...people,'C'],['A','B',...people,'ego','C'],drones,['uav3','A','B','ego'],['uav3','A','B',...people]]
 const objectNames={ego:'EGO',A:'CAR 01',B:'CAR 02',C:'CAR 03',uav:'UAV 01',uav2:'UAV 02',uav3:'UAV 03',infra:'INFRA · EO',ped0:'PED 01',ped1:'PED 02',ped2:'PED 03'}
 function getColor(id){
