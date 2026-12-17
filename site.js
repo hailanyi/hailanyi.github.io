@@ -29,13 +29,15 @@ const icons={
 }
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
 const papers=profile.papers, cloud=buildCloud()
-let lang=location.search.includes('en')?1:0,limit=5,topic=0,term='',expanded=false
+const defaultLang = 'en'
+const requestedLang = new URLSearchParams(location.search).get('lang')
+let lang = (requestedLang || defaultLang) === 'zh' ? 0 : 1,limit=5,topic=0,term='',expanded=false
 const L=(a,b)=>lang?b:a
 const names=()=>[L('全部','All'),L('三维目标检测','3D detection'),L('无人机感知','UAV perception'),L('多模态融合','Sensor fusion'),L('跟踪与重建','Tracking & mapping'),L('协同感知','Cooperative Perception')]
 const sets=[[],[1,2,3,4,6,7,8,9,10,11,12,13,14,16,17],[0],[1,4,6,7,11,14,20],[15,19,20,21,22],[1,5]]
-const features=[{id:14,name:'VirConv',zh:'地面场景三维感知',en:'Ground Scene Perception',desc:['把图像信息投影到三维空间，借助虚拟稀疏卷积融合相机和激光雷达信息。','Virtual sparse convolution brings image features into the LiDAR point cloud for multimodal detection.']},
-{id:0,name:'AntiUAV3D',zh:'低空无人机三维感知',en:'Monocular UAV detection',desc:['单目相机如何理解飞行器的三维位置？拖动屋顶视角，对比三架无人机在画面中的投影。','Explore monocular 3D UAV detection. Rotate the rooftop view to compare the three aircraft in projection.']},
-{id:1,name:'DOtA++',zh:'多智能体协同感知',en:'Cooperative perception',desc:['车辆、无人机与路侧设备从不同位置观察同一街区。切换双机协同和 V2X 协同，比较各观察者共享的视角。','Switch between UAV and V2X cooperation to compare how vehicles, drones and roadside cameras share views of one street.']}]
+const features=[{id:14,name:'VirConv',zh:'地面目标感知',en:'Ground Object Perception',desc:['把图像信息投影到三维空间，借助虚拟稀疏卷积融合相机和激光雷达信息。','Virtual sparse convolution brings image features into the LiDAR point cloud for multimodal detection.']},
+{id:0,name:'AntiUAV3D',zh:'低空目标感知',en:'Low-Altitude Object Perception',desc:['单目相机如何理解飞行器的三维位置？拖动屋顶视角，对比三架无人机在画面中的投影。','Explore monocular 3D UAV detection. Rotate the rooftop view to compare the three aircraft in projection.']},
+{id:1,name:'DOtA++',zh:'协同感知',en:'Cooperative Perception',desc:['车辆、无人机与路侧设备从不同位置观察同一街区。切换双机协同和 V2X 协同，比较各观察者共享的视角。','Switch between UAV and V2X cooperation to compare how vehicles, drones and roadside cameras share views of one street.']}]
 function head(i,title,en,extra=''){return '<div class="head"><h2>'+icon(i)+title+'</h2>'+(!lang?'<small>'+en+'</small>':'')+extra+'</div>'}
 function drawNews(){
  let list=profile.news[lang]
