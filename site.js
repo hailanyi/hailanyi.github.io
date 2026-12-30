@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
 const icons={
+invest:'M3 3V21H21M6 16L11 11L15 14L21 6M15 6H21V12',
  infra:'M3 21V10H21V21M1 10H23M7 6H17V2H7ZM12 6V10M7 14V17M12 14V17M17 14V17',
  network:'M10 5A2 2 0 1 1 14 5A2 2 0 1 1 10 5M3 18A2 2 0 1 1 7 18A2 2 0 1 1 3 18M17 18A2 2 0 1 1 21 18A2 2 0 1 1 17 18M11 7L6 16M13 7L18 16M7 18H17',
  mail:'M2 5H22V19H2ZM2 5L12 13L22 5',
@@ -53,7 +54,12 @@ function render(){
  <div class="bioText"><div class="eyebrow">COMPUTER VISION <i>/</i> SPATIAL INTELLIGENCE</div>
  <p>${L('研究计算机视觉与空间智能，关注如何从相机、激光雷达等数据中感知三维世界。2024 年 12 月获厦门大学博士学位，师从温程璐教授与王程教授。','I study computer vision and spatial intelligence at Pengcheng Laboratory. I received my PhD from Xiamen University in 2024, advised by Chenglu Wen and Cheng Wang.')}</p></div>
  <div class="tags">${L(['三维视觉感知','模型轻量化','世界模型'],['3D perception','Efficient AI','World models']).map(x=>'<span>'+x+'</span>').join('')}</div>
- <div class="contact"><a href="mailto:wuh05@pcl.ac.cn">${icon('mail')}Email</a><a href="https://scholar.google.com/citations?user=OV7Yt14AAAAJ&hl=en">${icon('scholar')}Scholar</a><a href="https://github.com/hailanyi">${icon('git')}GitHub</a></div>`
+ <div class="contact">
+  <a href="mailto:wuh05@pcl.ac.cn">${icon('mail')}Email</a>
+  <a href="https://scholar.google.com/citations?user=OV7Yt14AAAAJ&hl=en">${icon('scholar')}Scholar</a>
+  <a href="https://github.com/hailanyi">${icon('git')}GitHub</a>
+  <a href="https://aureon-ai.up.railway.app/" target="_blank" rel="noopener noreferrer">${icon('invest')}${L('个人门户','Gate')}</a>
+</div>`
  drawNews()
  $('#research').innerHTML=head('layers',L('研究方向','Research highlights'),'RESEARCH','<a href="#publications">'+L('查看论文','Papers')+icon('arrow')+'</a>')+'<div class="cards">'+features.map((f,i)=>`<button class="feature"><div class="thumb"><canvas width="560" height="224"></canvas><span>0${i+1}</span></div><div class="caption"><h3>${L(f.zh,f.en)}${icon('link')}</h3><div>${f.name} <i>/</i> ${papers[f.id].v}</div></div></button>`).join('')+'</div>'
  $$('.feature').forEach((b,i)=>{b.onclick=()=>openHighlight(i);let canvas=b.querySelector('canvas')
